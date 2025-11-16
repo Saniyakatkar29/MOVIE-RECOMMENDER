@@ -1,0 +1,23 @@
+{
+  "name": "movie-watchlist-api",
+  "version": "1.0.0",
+  "description": "A simple CRUD API for a Movie Watchlist using Node.js, Express, and MongoDB.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "mongodb",
+    "movies",
+    "crud"
+  ],
+  "author": "Saniya",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "mongoose": "^7.6.0"
+  }
+}

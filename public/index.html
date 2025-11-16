@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="title">🎬 Movie Manager</h1>
+
+        <div class="content">
+            <!-- Add Movie Form -->
+            <div class="card form-card">
+                <h2>Add a Movie</h2>
+                <input type="text" id="title" placeholder="Movie Title">
+                <input type="text" id="genre" placeholder="Genre">
+                <input type="number" id="rating" placeholder="IMDB Rating">
+
+                <button onclick="addMovie()">➕ Add Movie</button>
+            </div>
+
+            <!-- Movie List -->
+            <div class="card list-card">
+                <h2>All Movies</h2>
+                <div id="movieList"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const API = "http://localhost:3000/movies";
+
+    async function loadMovies() {
+        const res = await fetch(API);
+        const movies = await res.json();
+
+        document.getElementById("movieList").innerHTML = movies.map(movie => `
+            <div class="movie-item">
+                <h3>${movie.title}</h3>
+                <p>Genre: ${movie.genre}</p>
+                <p>Rating: ${movie.imdbRating}</p>
+                <button onclick="deleteMovie('${movie._id}')">🗑 Delete</button>
+            </div>
+        `).join("");
+    }
+
+    async function addMovie() {
+        const title = document.getElementById("title").value;
+        const genre = document.getElementById("genre").value;
+        const rating = document.getElementById("rating").value;
+
+        const res = await fetch(API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title, genre, imdbRating: rating })
+        });
+
+        loadMovies();
+    }
+
+    async function deleteMovie(id) {
+        await fetch(`${API}/${id}`, { method: "DELETE" });
+        loadMovies();
+    }
+
+    loadMovies();
+</script>
+
+</body>
+</html>
